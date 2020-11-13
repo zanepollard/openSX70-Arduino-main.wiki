@@ -47,7 +47,7 @@ ISO_SX70 | INT | SX70 ISO value. This is only used for comparisons. THIS IS NOT 
 ISO_600 | INT | 600 ISO value. This is only used for comparisons. THIS IS NOT THE MAGIC NUMBER.
 DEFAULT_ISO | ISO_SX70 , ISO_600 | Sets the default ISO. This gets overwritten when using the dongle ISO save feature.
 
-#Configuring Magic Numbers
+# Configuring Magic Numbers
 The "magic numbers" the openSX70 uses for it's meter readings are set in the .h files of whatever senor you have on your board. These will be named generally either TCS3200.h or TSL237T.h.
 
 The magic numbers can be changed if you are experiencing under or overexposure (lower is more sensitive, higher is less). We may begin recommending in the future to adjust the solenoid valve rather than these values.
@@ -56,3 +56,16 @@ Setting Name | Possible values | Description
 ------------ | --------------- | -----------
 A100 | INT | The base magic number for SX-70. Default 400 for TCS3200, 950 for TSL237T
 A600 | INT | The base magic number for 600. Default 150 for TCS3200, 420 for TSL237T
+FD100 | INT | Fill flash magic number for SX-70. 29% of the base magic number.
+FD600 | INT | Fill flash magic number for 600. 29% of the base magic number.
+
+# Programming the openSX70 board
+Now that you have edited and saved your configurations, it is time to upload the new code to your openSX70 board. This guide assumes you have a board with a bootloader already flashed to your ATMEGA chip. If you soldered this board yourself you will first need to flash a bootloader to the board via the ICSP headers on your openSX70 board. Consult that guide if this is the case.
+
+1. Plug the FPC connector into the openSX70 PCB and the FTDI converter. 
+1. Ensure the FTDI converter is set properly. If the board is installed in a camera set it to SX-70 and insert a battery in the camera, if it is outside set it to USB.
+1. Plug the FTDI converter into your computer with a micro USB cable.
+1. In the Arduino IDE in the toolbar, go to `tools > board > Arduino AVR Boards` and select `Arduino pro or pro mini`.
+1. Go back to the toolbar and go to `tools > processor` and select `ATMEGA328P (3.3v 8 MHz)`
+1. Go to the toolbar once again and go to `tools > port` and select the port your FTDI connector was assigned. If you don't know the port, unplug it and see which one goes away.
+1. Press the right arrow button in the top left of the Arduino IDE to upload the code to the board. The FTDI converter should flash a ton as it uploads the code.
